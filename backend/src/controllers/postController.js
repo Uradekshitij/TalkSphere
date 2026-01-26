@@ -1,5 +1,18 @@
 import Post from "../models/post.model.js"
 
+
+//GET ALL POST
+const getAllPosts = async (req, res) => {
+    try {
+        const allPosts = await Post.find();
+        res.status(200).json(allPosts);
+    } catch (error) {
+        console.log("Error in getAllPosts controller");
+        res.json({error: error.message});
+    }
+}
+
+//CREATE NEW POST
 const createNewPost = async (req, res) => {
     try {
         const {title,description} = req.body;
@@ -22,4 +35,4 @@ const createNewPost = async (req, res) => {
 
 }
 
-export default {createNewPost}
+export default {createNewPost, getAllPosts}
