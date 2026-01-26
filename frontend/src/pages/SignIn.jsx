@@ -1,34 +1,41 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
-
+import { useAuth } from "../context/AuthContext";
 const SignIn = () => {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleSignIn = async (e) => {
-    e.preventDefault();
+  const { login } = useAuth();
 
-    if (email.trim() === "" || password.trim() === "") {
-      alert("Email and password are required");
+  const handleSignIn = async (e) => {
+  e.preventDefault();
+
+  try {
+    const response = await axios.post(
+      "http://localhost:3000/api/auth/user/login",
+      { email, password },
+      { withCredentials: true }
+    );
+
+    const user = response.data.user;
+
+    if (!user) {
+      alert("Login failed");
       return;
     }
 
-    try {
-      const response = await axios.post(
-        "http://localhost:3000/api/auth/user/login",
-        { email, password }
-      );
+    // Use user.id as token
+    login(user.id, user);
 
-      localStorage.setItem("talksphere-user", JSON.stringify(response.data));
-      alert("Login successful!");
-      navigate("/");
-    } catch (error) {
-      console.error(error);
-      alert("Invalid credentials or server error");
-    }
-  };
+    alert("Login successful");
+    navigate("/");
+  } catch (error) {
+    console.log(error);
+    alert("Server error");
+  }
+};
 
   return (
     <div className="min-h-screen flex justify-center items-center bg-black bg-opacity-40">

@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 import ReplyBox from "./ReplyBox";
 
 const PostCard = ({ post, layout }) => {
-  const [upvotes, setUpvotes] = useState(post.upvotes);
-  const [replies, setReplies] = useState(post.replies);
+  const [upvotes, setUpvotes] = useState(post.upvotes || 0);
+  const [replies, setReplies] = useState(post.replies || []);
   const [showReplies, setShowReplies] = useState(false);
   const [showReplyBox, setShowReplyBox] = useState(false);
 

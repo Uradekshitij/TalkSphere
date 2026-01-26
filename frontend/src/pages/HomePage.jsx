@@ -1,14 +1,33 @@
-import React, { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect, useMemo, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import PostCard from "../components/PostCard";
 import { usePosts } from "../context/PostContext";
+import axios from "axios";
+import { useAuth } from "../context/AuthContext";
 
 const HomePage = () => {
-  const { posts } = usePosts();
+
+  const navigate = useNavigate();
+  const { isLoggedIn} = useAuth();
+  const [posts, setPosts] = useState([]);
+  // const { posts } = usePosts();
   const [layout, setLayout] = useState("grid");
   const [search, setSearch] = useState("");
+
+  useEffect(() => {
+    const getAllPost = async () => {
+      try {
+        const response = await axios.get("http://localhost:3000/api/post/all-posts", {withCredentials:true});
+        setPosts(response.data);
+        console.log(posts);
+      } catch (error) {
+        console.log("Error in getAllPost-Home.jsx :",error.message);
+      }
+    }
+    getAllPost()
+  },[])
 
   // 🧠 Search filter
   const displayedPosts = useMemo(() => {
@@ -23,6 +42,13 @@ const HomePage = () => {
     }
     return arr;
   }, [posts, search]);
+  const isSignedHandler = () => {
+    if(isLoggedIn) {
+      navigate("/create-post");
+    }else {
+      navigate("/signin");
+    }
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900">
@@ -72,8 +98,9 @@ const HomePage = () => {
 
             {/* ➕ Create Post Button */}
             <Link
-              to="/create-post"
+              to={`${isLoggedIn ? "/create-post" : "/signin"}`}
               className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition text-sm font-medium"
+              // onClick={isSignedHandler}
             >
               + Create Post
             </Link>
@@ -86,7 +113,7 @@ const HomePage = () => {
         ) : layout === "grid" ? (
           <div className="grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
             {displayedPosts.map((post) => (
-              <PostCard key={post.id} post={post} layout="grid" />
+              <PostCard key={post._id} post={post} layout="grid" />
             ))}
           </div>
         ) : (
