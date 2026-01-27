@@ -28,7 +28,7 @@ const PostCard = ({ post, layout }) => {
       {/* Post Content */}
       <div>
         {/* Post Title (Clickable to detail page) */}
-        <Link to={`/post/${post.id}`}>
+        <Link to={`/post/${post._id}`}>
           <h2 className="font-semibold text-lg text-blue-600 hover:underline">
             {post.title}
           </h2>

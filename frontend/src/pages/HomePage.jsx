@@ -21,7 +21,6 @@ const HomePage = () => {
       try {
         const response = await axios.get("http://localhost:3000/api/post/all-posts", {withCredentials:true});
         setPosts(response.data);
-        console.log(posts);
       } catch (error) {
         console.log("Error in getAllPost-Home.jsx :",error.message);
       }

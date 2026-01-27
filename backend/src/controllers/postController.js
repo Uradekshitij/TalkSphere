@@ -12,6 +12,21 @@ const getAllPosts = async (req, res) => {
     }
 }
 
+// Get single Post
+const getPostDetails = async (req, res) => {
+    try {
+        const {id} = req.params;
+        const post = await Post.findById(id);
+        if(!post) {
+            return res.status(404).json({ message: "Post not found" });
+        }
+        res.status(200).json(post);
+    } catch (error) {
+        console.log("Error in getPostDetails controller");
+        res.json({error: error.message});
+    }
+}
+
 //CREATE NEW POST
 const createNewPost = async (req, res) => {
     try {
@@ -35,4 +50,4 @@ const createNewPost = async (req, res) => {
 
 }
 
-export default {createNewPost, getAllPosts}
+export default {createNewPost, getAllPosts, getPostDetails}
